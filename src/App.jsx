@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, CheckCircle2, ChevronDown, ChevronRight, CircleHelp, Download, FileImage, Heart, ImagePlus, Layers, LockKeyhole, MapPin, Menu, Minus, Package, Palette, Plus, Search, ShieldCheck, ShoppingBag, SlidersHorizontal, Sparkles, Trash2, Upload, X } from 'lucide-react';
 import { categories, designs } from './catalog';
 import { cartTotal, effectiveDpi, money, sizes, validQuantity } from './pricing';
