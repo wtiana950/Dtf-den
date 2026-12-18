@@ -1,4 +1,24 @@
 export const categories = ['All designs', 'Good vibes', 'Family & love', 'Everyday', 'Celebrations'];
+
+export function readCatalogFilters(hash) {
+  const params = new URLSearchParams(hash.slice('#designs?'.length));
+  const category = params.get('category');
+  return {
+    query: params.get('q') ?? '',
+    category: categories.includes(category) ? category : categories[0],
+    sort: params.get('sort') === 'name' ? 'name' : 'featured',
+  };
+}
+
+export function catalogHash({ query, category, sort }) {
+  const params = new URLSearchParams();
+  if (query) params.set('q', query);
+  if (category !== categories[0]) params.set('category', category);
+  if (sort !== 'featured') params.set('sort', sort);
+  const queryString = params.toString();
+  return queryString ? `#designs?${queryString}` : '#designs';
+}
+
 export const designs = [
   { id: 'good-energy', name: 'Good Energy Club', category: 'Good vibes', color: '#eee4f4', tag: 'Fan favorite', description: 'A little retro. A lot of good energy. Bold flower power for your next favorite tee.' },
   { id: 'sunshine', name: 'A Little Sunshine', category: 'Good vibes', color: '#fff0c5', tag: 'Fresh pick', description: 'Sunny days start here. A warm, feel-good design with a vintage touch.' },
