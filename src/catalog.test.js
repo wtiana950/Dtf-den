@@ -9,6 +9,12 @@ test('catalog history entries round-trip search, category and sort', () => {
   assert.deepEqual(readCatalogFilters(hash), filters);
 });
 
+test('catalog filters serialize without URLSearchParams.size', t => {
+  t.mock.getter(URLSearchParams.prototype, 'size', () => undefined);
+  const filters = { query: 'sunshine', category: 'Good vibes', sort: 'name' };
+  assert.deepEqual(readCatalogFilters(catalogHash(filters)), filters);
+});
+
 test('plain catalog links use defaults and invalid options fall back to them', () => {
   const defaults = { query: '', category: 'All designs', sort: 'featured' };
   assert.deepEqual(readCatalogFilters('#designs'), defaults);

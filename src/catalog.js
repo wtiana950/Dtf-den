@@ -15,7 +15,8 @@ export function catalogHash({ query, category, sort }) {
   if (query) params.set('q', query);
   if (category !== categories[0]) params.set('category', category);
   if (sort !== 'featured') params.set('sort', sort);
-  return params.size ? `#designs?${params}` : '#designs';
+  const queryString = params.toString();
+  return queryString ? `#designs?${queryString}` : '#designs';
 }
 
 export const designs = [
